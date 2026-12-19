@@ -261,6 +261,107 @@
             >
               Sign In Securely
             </button>
+
+            <div class="text-center pt-1">
+              <button
+                type="button"
+                onclick="openResetPasswordView()"
+                class="text-xs font-bold text-[#0F2942] hover:text-[#B45309] underline transition"
+              >
+                Forgot Password? Reset it here
+              </button>
+            </div>
+          </form>
+
+          <!-- Reset Password Form (Hidden by Default) -->
+          <form
+            id="reset-password-form"
+            onsubmit="handleResetPasswordSubmit(event)"
+            class="hidden space-y-4"
+          >
+            <div
+              class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"
+            >
+              Resetting password for
+              <strong id="reset-role-label" class="text-[#0F2942] uppercase"
+                >USER</strong
+              >
+              account. Verify your username and set a new password.
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold uppercase text-slate-500 mb-1"
+                >Username</label
+              >
+              <div class="relative">
+                <i
+                  data-lucide="user"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                ></i>
+                <input
+                  id="reset-username"
+                  type="text"
+                  required
+                  placeholder="Enter username (user or admin)"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold uppercase text-slate-500 mb-1"
+                >New Password</label
+              >
+              <div class="relative">
+                <i
+                  data-lucide="lock"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                ></i>
+                <input
+                  id="reset-new-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Enter new password (min 4 chars)"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold uppercase text-slate-500 mb-1"
+                >Confirm New Password</label
+              >
+              <div class="relative">
+                <i
+                  data-lucide="shield-check"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                ></i>
+                <input
+                  id="reset-confirm-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Re-enter new password"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-xl bg-[#0F2942] hover:bg-[#1A3B5C] text-white font-bold text-sm shadow-md transition"
+            >
+              Save New Password
+            </button>
+            <div class="text-center pt-1">
+              <button
+                type="button"
+                onclick="closeResetPasswordView()"
+                class="text-xs font-bold text-slate-500 hover:text-[#0F2942] underline transition"
+              >
+                ← Back to Sign In
+              </button>
+            </div>
           </form>
         </div>
       </div>
@@ -274,11 +375,11 @@
         <div class="flex items-center gap-6">
           <span class="flex items-center gap-1.5"
             ><i data-lucide="phone" class="w-3.5 h-3.5 text-amber-500"></i> +92
-            (325) 175-1985</span
+            (300) 850-4200</span
           >
           <span class="flex items-center gap-1.5"
             ><i data-lucide="mail" class="w-3.5 h-3.5 text-amber-500"></i>
-            sameeradvisory@aureliaestates.pk</span
+            advisory@aureliaestates.pk</span
           >
           <span class="flex items-center gap-1.5"
             ><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i>
@@ -1011,16 +1112,45 @@
       const STORAGE_KEYS = {
         properties: "aurelia_sameer_properties_v1",
         inquiries: "aurelia_sameer_inquiries_v1",
+        credentials: "aurelia_sameer_credentials_v1",
       };
+
+      const DEFAULT_CREDENTIALS = {
+        user: { username: "user", password: "user123" },
+        admin: { username: "admin", password: "admin123" },
+      };
+
+      function loadCredentials() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.credentials);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CREDENTIALS));
+          const parsed = JSON.parse(raw);
+          return {
+            user: parsed.user || DEFAULT_CREDENTIALS.user,
+            admin: parsed.admin || DEFAULT_CREDENTIALS.admin,
+          };
+        } catch (_) {
+          return JSON.parse(JSON.stringify(DEFAULT_CREDENTIALS));
+        }
+      }
+
+      function saveCredentials() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEYS.credentials,
+            JSON.stringify(CREDENTIALS),
+          );
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      let CREDENTIALS = loadCredentials();
 
       function loadStoredArray(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          if (!raw) return fallback.map((item) => ({ ...item }));
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length
-            ? parsed
-            : fallback.map((item) => ({ ...item }));
+          return raw ? JSON.parse(raw) : fallback.map((item) => ({ ...item }));
         } catch (_) {
           return fallback.map((item) => ({ ...item }));
         }
@@ -1037,7 +1167,7 @@
             JSON.stringify(INQUIRIES),
           );
         } catch (_) {
-          // Ignore storage quota errors in restricted browsing modes
+          // Ignore storage errors
         }
       }
 
@@ -1045,27 +1175,6 @@
         STORAGE_KEYS.properties,
         DEFAULT_PROPERTIES,
       );
-
-      const TESTIMONIALS = [
-        {
-          name: "Dr. Kamran Hameed",
-          role: "Acquired 1 Kanal Villa, F-7 Islamabad",
-          quote:
-            "Aurelia Estates handled our entire acquisition with remarkable transparency and smooth CDA transfer.",
-        },
-        {
-          name: "Ayesha & Bilal Malik",
-          role: "Corporate Floor, Blue Area",
-          quote:
-            "Tariq and the commercial desk closed our turnkey lease in under two weeks with zero hassle.",
-        },
-        {
-          name: "Usman Farooq (UK Overseas)",
-          role: "Invested in Jinnahabad, Abbottabad",
-          quote:
-            "Their verified documentation, live map pins, and regular video updates gave me complete peace of mind.",
-        },
-      ];
 
       const DEFAULT_INQUIRIES = [
         {
@@ -1101,6 +1210,27 @@
         STORAGE_KEYS.inquiries,
         DEFAULT_INQUIRIES,
       );
+
+      const TESTIMONIALS = [
+        {
+          name: "Engr. Kamran Malik",
+          role: "Homeowner, Sector F-7 Islamabad",
+          quote:
+            "Sameer Realty Group handled our 1 Kanal villa purchase with complete transparency. Every CDA document was verified upfront.",
+        },
+        {
+          name: "Sadia & Omar Farooq",
+          role: "Overseas Investors, UK",
+          quote:
+            "From virtual tours to the live map insights and mortgage calculator, Aurelia Estates made investing in Pakistan effortless.",
+        },
+        {
+          name: "Salman Qureshi",
+          role: "Director, Apex Tech Solutions",
+          quote:
+            "Tariq secured our corporate office floor in Blue Area ahead of schedule and negotiated excellent commercial terms.",
+        },
+      ];
 
       // =========================================================================
       // 2. STATE, AUTHENTICATION & NAVIGATION
@@ -1158,6 +1288,7 @@
       function openAuthModal(role = "user") {
         state.authRoleTab = role;
         document.getElementById("auth-modal").classList.remove("hidden");
+        closeResetPasswordView();
         switchAuthRole(role);
         lucide.createIcons();
       }
@@ -1166,23 +1297,87 @@
         document.getElementById("auth-modal").classList.add("hidden");
       }
 
+      function openResetPasswordView() {
+        document
+          .querySelector(
+            '#auth-modal form[onsubmit="handleLoginSubmit(event)"]',
+          )
+          .classList.add("hidden");
+        document
+          .getElementById("reset-password-form")
+          .classList.remove("hidden");
+        document.getElementById("reset-role-label").textContent =
+          state.authRoleTab.toUpperCase();
+        document.getElementById("reset-username").value =
+          CREDENTIALS[state.authRoleTab].username;
+        lucide.createIcons();
+      }
+
+      function closeResetPasswordView() {
+        const loginForm = document.querySelector(
+          '#auth-modal form[onsubmit="handleLoginSubmit(event)"]',
+        );
+        const resetForm = document.getElementById("reset-password-form");
+        if (loginForm) loginForm.classList.remove("hidden");
+        if (resetForm) resetForm.classList.add("hidden");
+      }
+
+      function handleResetPasswordSubmit(e) {
+        e.preventDefault();
+        const role = state.authRoleTab;
+        const u = document.getElementById("reset-username").value.trim();
+        const newPass = document.getElementById("reset-new-password").value;
+        const confirmPass = document.getElementById(
+          "reset-confirm-password",
+        ).value;
+
+        if (u !== CREDENTIALS[role].username) {
+          showToast(
+            "Username Not Found",
+            `For ${role.toUpperCase()} reset, enter "${CREDENTIALS[role].username}".`,
+            "error",
+          );
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showToast(
+            "Password Mismatch",
+            "New password and confirm password do not match.",
+            "error",
+          );
+          return;
+        }
+
+        CREDENTIALS[role].password = newPass;
+        saveCredentials();
+        e.target.reset();
+        closeResetPasswordView();
+        switchAuthRole(role);
+        showToast(
+          "Password Updated!",
+          `Your ${role.toUpperCase()} password has been reset. Please sign in with your new password.`,
+        );
+      }
+
       function switchAuthRole(role) {
         state.authRoleTab = role;
         const userTab = document.getElementById("auth-tab-user");
         const adminTab = document.getElementById("auth-tab-admin");
         const hint = document.getElementById("auth-hint");
+        const resetLabel = document.getElementById("reset-role-label");
+        if (resetLabel) resetLabel.textContent = role.toUpperCase();
         if (role === "admin") {
           adminTab.className =
             "py-2 rounded-lg text-xs font-bold transition bg-[#0F2942] text-white shadow-sm";
           userTab.className =
             "py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#0F2942]";
-          hint.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo Admin:</strong> username <code>admin</code> / password <code>admin123</code></div>`;
+          hint.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo Admin:</strong> username <code>${CREDENTIALS.admin.username}</code> / password <code>${CREDENTIALS.admin.password}</code></div>`;
         } else {
           userTab.className =
             "py-2 rounded-lg text-xs font-bold transition bg-white text-[#0F2942] shadow-sm";
           adminTab.className =
             "py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#0F2942]";
-          hint.innerHTML = `<i data-lucide="key-round" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo User:</strong> username <code>user</code> / password <code>user123</code></div>`;
+          hint.innerHTML = `<i data-lucide="key-round" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo User:</strong> username <code>${CREDENTIALS.user.username}</code> / password <code>${CREDENTIALS.user.password}</code></div>`;
         }
         lucide.createIcons();
       }
@@ -1194,10 +1389,13 @@
 
         if (
           state.authRoleTab === "admin" &&
-          u === "admin" &&
-          p === "admin123"
+          u === CREDENTIALS.admin.username &&
+          p === CREDENTIALS.admin.password
         ) {
-          state.currentUser = { username: "admin", role: "admin" };
+          state.currentUser = {
+            username: CREDENTIALS.admin.username,
+            role: "admin",
+          };
           closeAuthModal();
           updateAuthUI();
           showToast(
@@ -1207,10 +1405,13 @@
           navigateTo("admin");
         } else if (
           state.authRoleTab === "user" &&
-          u === "user" &&
-          p === "user123"
+          u === CREDENTIALS.user.username &&
+          p === CREDENTIALS.user.password
         ) {
-          state.currentUser = { username: "user", role: "user" };
+          state.currentUser = {
+            username: CREDENTIALS.user.username,
+            role: "user",
+          };
           closeAuthModal();
           updateAuthUI();
           showToast("Welcome Back", "Signed in as Standard User.");
@@ -1218,9 +1419,7 @@
         } else {
           showToast(
             "Invalid Credentials",
-            state.authRoleTab === "admin"
-              ? "Use admin / admin123"
-              : "Use user / user123",
+            `Use ${CREDENTIALS[state.authRoleTab].username} / ${CREDENTIALS[state.authRoleTab].password}`,
             "error",
           );
         }
