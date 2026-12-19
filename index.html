@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aurelia Estates | Sameer Realty Group — Luxury Real Estate Portal
+    </title>
+    <meta
+      name="description"
+      content="Discover luxury homes, commercial plots, and executive apartments across Islamabad, Lahore, Karachi, and Abbottabad with Sameer Realty Group."
+    />
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: "#0F2942",
+                light: "#1A3B5C",
+                dark: "#091A2B",
+              },
+              gold: {
+                DEFAULT: "#B45309",
+                light: "#D97706",
+                pale: "#FEF3C7",
+              },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+      h1,
+      h2,
+      h3,
+      .font-serif {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      /* Smooth Anime-Style Keyframe Transitions */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pageSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.992);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes modalPopIn {
+        from {
+          opacity: 0;
+          transform: scale(0.92) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.35);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(180, 83, 9, 0);
+        }
+      }
+
+      .animate-fade-up {
+        animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .animate-fade-up-delay-1 {
+        opacity: 0;
+        animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+      }
+      .animate-fade-up-delay-2 {
+        opacity: 0;
+        animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+      }
+      .animate-page-slide {
+        animation: pageSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .animate-modal-pop {
+        animation: modalPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .animate-pulse-glow {
+        animation: pulseGlow 2.4s infinite;
+      }
+
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(14px);
+      }
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          rgba(15, 41, 66, 0.92) 0%,
+          rgba(15, 41, 66, 0.72) 55%,
+          rgba(180, 83, 9, 0.38) 100%
+        );
+      }
+      input[type="range"] {
+        accent-color: #b45309;
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased selection:bg-amber-700 selection:text-white pb-16 md:pb-0"
+  >
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none"
+    ></div>
+
+    <!-- AUTHENTICATION MODAL (User & Admin Login) -->
+    <div
+      id="auth-modal"
+      class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal-pop"
+      >
+        <div
+          class="bg-[#0F2942] px-6 py-5 text-white flex items-center justify-between"
+        >
+          <div>
+            <span
+              class="text-[10px] uppercase tracking-[0.22em] text-amber-400 font-bold block"
+              >Secure Portal Access</span
+            >
+            <h3 class="font-serif text-xl font-bold mt-0.5">
+              Sign In to Aurelia Estates
+            </h3>
+          </div>
+          <button
+            onclick="closeAuthModal()"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-6">
+          <!-- Role Tabs -->
+          <div
+            class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 mb-5"
+          >
+            <button
+              id="auth-tab-user"
+              onclick="switchAuthRole('user')"
+              class="py-2 rounded-lg text-xs font-bold transition bg-white text-[#0F2942] shadow-sm"
+            >
+              User Login
+            </button>
+            <button
+              id="auth-tab-admin"
+              onclick="switchAuthRole('admin')"
+              class="py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#0F2942]"
+            >
+              Admin Login
+            </button>
+          </div>
+
+          <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label
+                class="block text-xs font-bold uppercase text-slate-500 mb-1"
+                >Username</label
+              >
+              <div class="relative">
+                <i
+                  data-lucide="user"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                ></i>
+                <input
+                  id="login-username"
+                  type="text"
+                  required
+                  placeholder="Enter username"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold uppercase text-slate-500 mb-1"
+                >Password</label
+              >
+              <div class="relative">
+                <i
+                  data-lucide="lock"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                ></i>
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  placeholder="Enter password"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]"
+                />
+              </div>
+            </div>
+
+            <!-- Demo Credentials Hint -->
+            <div
+              id="auth-hint"
+              class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2"
+            >
+              <i
+                data-lucide="key-round"
+                class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
+              ></i>
+              <div>
+                <strong>Demo User:</strong> username <code>user</code> /
+                password <code>user123</code>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm shadow-md transition"
+            >
+              Sign In Securely
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div
+      class="bg-[#091A2B] text-slate-300 text-xs py-2 px-4 hidden md:block border-b border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-1.5"
+            ><i data-lucide="phone" class="w-3.5 h-3.5 text-amber-500"></i> +92
+            (325) 175-1985</span
+          >
+          <span class="flex items-center gap-1.5"
+            ><i data-lucide="mail" class="w-3.5 h-3.5 text-amber-500"></i>
+            sameeradvisory@aureliaestates.pk</span
+          >
+          <span class="flex items-center gap-1.5"
+            ><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i>
+            Blue Area Islamabad • DHA Lahore • Clifton Karachi •
+            Abbottabad</span
+          >
+        </div>
+        <span class="text-amber-400 font-medium"
+          >RERA & SECP Certified Corporate Brokerage</span
+        >
+      </div>
+    </div>
+
+    <!-- Main Sticky Navigation -->
+    <header
+      class="sticky top-0 z-40 glass-nav border-b border-slate-200 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Brand Logo -->
+          <button
+            onclick="navigateTo('home')"
+            class="flex items-center gap-3 text-left group"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-[#0F2942] flex items-center justify-center text-white shadow-md group-hover:bg-[#B45309] transition-colors"
+            >
+              <i
+                data-lucide="building-2"
+                class="w-6 h-6 text-amber-400 group-hover:text-white"
+              ></i>
+            </div>
+            <div>
+              <span
+                class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] block leading-none"
+                >AURELIA ESTATES</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-[0.22em] text-[#B45309] font-semibold"
+                >Sameer Realty Group</span
+              >
+            </div>
+          </button>
+
+          <!-- Desktop Navigation Links -->
+          <nav
+            class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700"
+          >
+            <button
+              onclick="navigateTo('home')"
+              data-nav="home"
+              class="nav-link hover:text-[#B45309] transition py-2"
+            >
+              Home
+            </button>
+            <button
+              onclick="navigateTo('properties')"
+              data-nav="properties"
+              class="nav-link hover:text-[#B45309] transition py-2"
+            >
+              Properties
+            </button>
+            <button
+              onclick="navigateTo('about')"
+              data-nav="about"
+              class="nav-link hover:text-[#B45309] transition py-2"
+            >
+              About Us
+            </button>
+            <button
+              onclick="navigateTo('agents')"
+              data-nav="agents"
+              class="nav-link hover:text-[#B45309] transition py-2"
+            >
+              Agents
+            </button>
+            <button
+              onclick="navigateTo('contact')"
+              data-nav="contact"
+              class="nav-link hover:text-[#B45309] transition py-2"
+            >
+              Contact & Sell
+            </button>
+          </nav>
+
+          <!-- Desktop Auth & Admin CMS Controls -->
+          <div class="hidden md:flex items-center gap-2.5">
+            <button
+              onclick="navigateTo('admin')"
+              data-nav="admin"
+              class="nav-link px-4 py-2 rounded-full bg-[#B45309]/10 hover:bg-[#B45309] text-[#B45309] hover:text-white border border-[#B45309]/30 text-xs font-bold flex items-center gap-1.5 transition"
+            >
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Admin
+              CMS
+            </button>
+            <div id="auth-nav-slot"></div>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl text-[#0F2942] hover:bg-slate-100"
+            aria-label="Toggle Menu"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl"
+      >
+        <button
+          onclick="
+            navigateTo('home');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Home
+        </button>
+        <button
+          onclick="
+            navigateTo('properties');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Properties / Listings
+        </button>
+        <button
+          onclick="
+            navigateTo('about');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          About Us
+        </button>
+        <button
+          onclick="
+            navigateTo('agents');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Agents / Team
+        </button>
+        <button
+          onclick="
+            navigateTo('contact');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Contact & Sell With Us
+        </button>
+        <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+          <button
+            onclick="
+              navigateTo('admin');
+              toggleMobileMenu();
+            "
+            class="py-3 rounded-xl bg-amber-100 text-[#B45309] font-bold text-xs text-center"
+          >
+            Admin CMS
+          </button>
+          <button
+            id="mobile-auth-btn"
+            onclick="
+              openAuthModal('user');
+              toggleMobileMenu();
+            "
+            class="py-3 rounded-xl bg-[#0F2942] text-white font-bold text-xs text-center"
+          >
+            Sign In
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <main id="app-root" class="min-h-screen"></main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-[#0F2942] text-slate-300 pt-14 pb-24 md:pb-10 border-t border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-700/70"
+        >
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-600 flex items-center justify-center text-white"
+              >
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span
+                  class="font-serif text-xl font-bold text-white block leading-none"
+                  >AURELIA ESTATES</span
+                >
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-amber-400"
+                  >Sameer Realty Group</span
+                >
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Premier corporate real estate advisory & property portfolio
+              platform across Islamabad, Lahore, Karachi, and Abbottabad.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-semibold uppercase tracking-wider text-xs mb-4"
+            >
+              Quick Links
+            </h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <button
+                  onclick="navigateTo('home')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Home
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('properties')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Properties / Listings
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('about')"
+                  class="hover:text-amber-400 transition"
+                >
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('agents')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Advisory Team
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('contact', 'sell')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Sell / List Property
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-semibold uppercase tracking-wider text-xs mb-4"
+            >
+              Prime Cities
+            </h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <button
+                  onclick="quickCityFilter('Islamabad')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Islamabad (F-7, Blue Area)
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="quickCityFilter('Lahore')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Lahore (DHA Phase 6, Gulberg)
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="quickCityFilter('Karachi')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Karachi (Clifton Block 2)
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="quickCityFilter('Abbottabad')"
+                  class="hover:text-amber-400 transition"
+                >
+                  Abbottabad (Jinnahabad, Mandian)
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-semibold uppercase tracking-wider text-xs mb-4"
+            >
+              Head Office
+            </h4>
+            <p class="text-sm text-slate-400 mb-2">
+              Suite 402, Aurelia Corporate Tower, Jinnah Avenue, Blue Area,
+              Islamabad.
+            </p>
+            <p class="text-sm text-white font-semibold">+92 (300) 850-4200</p>
+            <p class="text-xs text-amber-400 mt-1">
+              Mon – Sat: 9:30 AM – 7:30 PM PKT
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3"
+        >
+          <p>
+            © 2026 Aurelia Estates — Sameer Realty Group. All Rights Reserved.
+          </p>
+          <div class="flex gap-5">
+            <button onclick="navigateTo('admin')" class="hover:text-amber-400">
+              Admin CMS
+            </button>
+            <button
+              onclick="openAuthModal('user')"
+              class="hover:text-amber-400"
+            >
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM CALL / WHATSAPP BAR -->
+    <div
+      class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] grid grid-cols-3 gap-2"
+    >
+      <a
+        href="tel:+923008504200"
+        class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F2942] text-white text-xs font-semibold"
+      >
+        <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i> Call Now
+      </a>
+      <a
+        href="https://wa.me/923008504200?text=Hello%20Aurelia%20Estates,%20I%20would%20like%20to%20inquire%20about%20a%20property."
+        target="_blank"
+        class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+      </a>
+      <button
+        onclick="navigateTo('properties')"
+        class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#B45309] text-white text-xs font-semibold"
+      >
+        <i data-lucide="search" class="w-4 h-4"></i> Explore
+      </button>
+    </div>
+
+    <script>
+      // =========================================================================
+      // 1. ADVISORY TEAM (Pakistani Advisors), PROPERTIES & LEADS DATA
+      // =========================================================================
+
+      const AGENTS = [
+        {
+          id: "ag-1",
+          name: "Sameer Ahmed",
+          role: "Founder & Principal Luxury Advisor",
+          specialty: "Luxury Villas & Diplomatic Enclave",
+          languages: ["English", "Urdu", "Pashto"],
+          phone: "+923008504200",
+          whatsapp: "923008504200",
+          experience: "15 Years",
+          photo: "images (1).jpg",
+          bio: "Specializing in ultra-prime architectural residences and high-net-worth portfolio acquisitions across Islamabad and Abbottabad.",
+        },
+        {
+          id: "ag-2",
+          name: "Tariq Mehmood",
+          role: "Director of Commercial & Corporate Assets",
+          specialty: "Commercial Plazas, Offices & DHA Plots",
+          languages: ["English", "Urdu", "Punjabi"],
+          phone: "+923008504201",
+          whatsapp: "923008504201",
+          experience: "12 Years",
+          photo: "images (2).jpg",
+          bio: "Advises multinational corporations and institutional investors on Grade-A office spaces and commercial high-rises in Lahore and Islamabad.",
+        },
+        {
+          id: "ag-3",
+          name: "Hamza Siddiqui",
+          role: "Senior Residential & Highlands Specialist",
+          specialty: "Seafront Apartments & Pine Estates",
+          languages: ["English", "Urdu", "Hindko", "Sindhi"],
+          phone: "+923008504202",
+          whatsapp: "923008504202",
+          experience: "10 Years",
+          photo: "images.jpg",
+          bio: "Trusted advisor for turnkey family homes, sky duplex penthouses in Karachi, and scenic mountain villas in Abbottabad.",
+        },
+      ];
+
+      const DEFAULT_PROPERTIES = [
+        {
+          id: "prop-101",
+          title: "The Aurelia Signature 1 Kanal Villa",
+          location: "Sector F-7/2, Islamabad",
+          city: "Islamabad",
+          purpose: "For Sale",
+          category: "House",
+          price: 185000000,
+          priceLabel: "PKR 18.50 Cr",
+          areaSqFt: 5445,
+          areaDisplay: "1 Kanal (5,445 Sq. Ft.)",
+          beds: 6,
+          baths: 7,
+          featured: true,
+          sold: false,
+          createdAt: 10,
+          agentId: "ag-1",
+          lat: 33.7215,
+          lng: 73.0572,
+          images: [
+            "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Architectural masterpiece nestled in Sector F-7/2 with panoramic Margalla Hills views, Italian marble flooring, heated infinity pool, home cinema, and smart solar automation.",
+          amenities: [
+            "Infinity Swimming Pool",
+            "Margalla Hills View",
+            "15kW Hybrid Solar System",
+            "Home Theater & Gym",
+            "Smart Home Automation",
+            "4-Car Covered Garage",
+          ],
+          neighborhood: [
+            {
+              type: "School",
+              name: "Roots Millennium Flagship",
+              dist: "1.2 km (4 mins)",
+            },
+            {
+              type: "Hospital",
+              name: "Kulsum International Hospital",
+              dist: "2.8 km (7 mins)",
+            },
+            {
+              type: "Park",
+              name: "F-7 Hill Park & Trail 3",
+              dist: "0.9 km (3 mins)",
+            },
+            {
+              type: "Highway",
+              name: "Jinnah Avenue & Margalla Rd",
+              dist: "0.6 km (2 mins)",
+            },
+          ],
+        },
+        {
+          id: "prop-102",
+          title: "Emerald Pine 10 Marla Smart Residence",
+          location: "Jinnahabad, Abbottabad",
+          city: "Abbottabad",
+          purpose: "For Sale",
+          category: "House",
+          price: 46500000,
+          priceLabel: "PKR 4.65 Cr",
+          areaSqFt: 2722,
+          areaDisplay: "10 Marla (2,722 Sq. Ft.)",
+          beds: 5,
+          baths: 5,
+          featured: true,
+          sold: false,
+          createdAt: 9,
+          agentId: "ag-3",
+          lat: 34.1688,
+          lng: 73.2215,
+          images: [
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Surrounded by pine hills in Jinnahabad, Abbottabad, featuring central hydronic heating, solid oak woodwork, landscaped terraces, and scenic mountain vistas.",
+          amenities: [
+            "Central Hydronic Heating",
+            "Pine Mountain Terraces",
+            "Solid Oak Woodwork",
+            "24/7 Gated Security",
+            "Backup Solar & UPS",
+            "Designer Kitchen",
+          ],
+          neighborhood: [
+            {
+              type: "School",
+              name: "Army Burn Hall College",
+              dist: "2.1 km (6 mins)",
+            },
+            {
+              type: "Hospital",
+              name: "Ayub Medical Complex",
+              dist: "3.4 km (9 mins)",
+            },
+            {
+              type: "Park",
+              name: "Shimla Hill & Lady Garden",
+              dist: "2.5 km (7 mins)",
+            },
+            {
+              type: "Highway",
+              name: "Karakoram Highway (N-35)",
+              dist: "1.8 km (5 mins)",
+            },
+          ],
+        },
+        {
+          id: "prop-103",
+          title: "One Horizon Grade-A Corporate Floor",
+          location: "Blue Area, Jinnah Avenue, Islamabad",
+          city: "Islamabad",
+          purpose: "Commercial",
+          category: "Office",
+          price: 125000000,
+          priceLabel: "PKR 12.50 Cr",
+          areaSqFt: 4800,
+          areaDisplay: "4,800 Sq. Ft. Full Floor",
+          beds: 0,
+          baths: 4,
+          featured: true,
+          sold: false,
+          createdAt: 8,
+          agentId: "ag-2",
+          lat: 33.7077,
+          lng: 73.0498,
+          images: [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Column-free panoramic corporate office floor on Jinnah Avenue. Ideal for IT headquarters, banking offices, or diplomatic missions with 8 reserved parking bays.",
+          amenities: [
+            "4 High-Speed Elevators",
+            "Central HVAC & Power Backup",
+            "8 Reserved Parkings",
+            "BMS Certified Security",
+            "Executive Boardroom Ready",
+            "24/7 Biometric Access",
+          ],
+          neighborhood: [
+            {
+              type: "School",
+              name: "Quaid-i-Azam Sector",
+              dist: "5.5 km (12 mins)",
+            },
+            {
+              type: "Hospital",
+              name: "Kulsum International",
+              dist: "0.5 km (2 mins)",
+            },
+            {
+              type: "Park",
+              name: "Fatima Jinnah F-9 Park",
+              dist: "2.2 km (6 mins)",
+            },
+            {
+              type: "Highway",
+              name: "Srinagar Highway & Metro",
+              dist: "0.3 km (1 min)",
+            },
+          ],
+        },
+        {
+          id: "prop-104",
+          title: "Arabian Seafront Sky Duplex Penthouse",
+          location: "Clifton Block 2, Karachi",
+          city: "Karachi",
+          purpose: "For Sale",
+          category: "Apartment",
+          price: 142000000,
+          priceLabel: "PKR 14.20 Cr",
+          areaSqFt: 4200,
+          areaDisplay: "4,200 Sq. Ft.",
+          beds: 4,
+          baths: 5,
+          featured: true,
+          sold: false,
+          createdAt: 7,
+          agentId: "ag-3",
+          lat: 24.8138,
+          lng: 67.03,
+          images: [
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Unobstructed 270-degree Arabian Sea views from the 24th floor with private sky deck, resident infinity pool, concierge lobby, and private elevator access.",
+          amenities: [
+            "270° Ocean Panorama",
+            "Private Sky Deck",
+            "Resident Spa & Gym",
+            "24/7 Concierge & Valet",
+            "RO Filtration Plant",
+            "3 Covered Parkings",
+          ],
+          neighborhood: [
+            {
+              type: "School",
+              name: "Karachi Grammar School",
+              dist: "1.5 km (5 mins)",
+            },
+            {
+              type: "Hospital",
+              name: "South City Hospital",
+              dist: "1.1 km (4 mins)",
+            },
+            { type: "Park", name: "Bagh Ibn-e-Qasim", dist: "0.4 km (2 mins)" },
+            {
+              type: "Highway",
+              name: "Marine Promenade",
+              dist: "1.0 km (3 mins)",
+            },
+          ],
+        },
+        {
+          id: "prop-105",
+          title: "DHA Phase 6 Boulevard Corner 1 Kanal Plot",
+          location: "DHA Phase 6, Lahore",
+          city: "Lahore",
+          purpose: "For Sale",
+          category: "Plot",
+          price: 78000000,
+          priceLabel: "PKR 7.80 Cr",
+          areaSqFt: 5445,
+          areaDisplay: "1 Kanal (5,445 Sq. Ft.)",
+          beds: 0,
+          baths: 0,
+          featured: false,
+          sold: false,
+          createdAt: 6,
+          agentId: "ag-2",
+          lat: 31.4697,
+          lng: 74.4426,
+          images: [
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Prime North-East facing corner 1 Kanal residential plot on an 80-ft boulevard in DHA Phase 6, Lahore. Possession utility paid and surrounded by luxury mansions.",
+          amenities: [
+            "Corner 80ft + 50ft Roads",
+            "Possession & Utility Paid",
+            "Underground Electrification",
+            "Near Jamia Mosque",
+            "2 Mins to Raya Golf",
+          ],
+          neighborhood: [
+            { type: "School", name: "LGS Phase 6", dist: "1.4 km (4 mins)" },
+            {
+              type: "Hospital",
+              name: "National Hospital",
+              dist: "3.8 km (8 mins)",
+            },
+            {
+              type: "Park",
+              name: "Central Park & Raya Club",
+              dist: "0.8 km (3 mins)",
+            },
+            {
+              type: "Highway",
+              name: "Lahore Ring Road",
+              dist: "2.0 km (4 mins)",
+            },
+          ],
+        },
+        {
+          id: "prop-106",
+          title: "The Grandeur Furnished 3-Bed Apartment",
+          location: "Gulberg III, MM Alam Road, Lahore",
+          city: "Lahore",
+          purpose: "For Rent",
+          category: "Apartment",
+          price: 450000,
+          priceLabel: "PKR 4.50 Lac / mo",
+          areaSqFt: 2650,
+          areaDisplay: "2,650 Sq. Ft.",
+          beds: 3,
+          baths: 4,
+          featured: false,
+          sold: false,
+          createdAt: 5,
+          agentId: "ag-2",
+          lat: 31.5102,
+          lng: 74.3441,
+          images: [
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Fully furnished 3-bedroom residence steps away from MM Alam Road, tailored for diplomats and corporate executives seeking turnkey luxury living.",
+          amenities: [
+            "Fully Furnished Designer Interior",
+            "Rooftop Heated Pool",
+            "Housekeeping & Concierge",
+            "100% Generator Backup",
+            "2 Covered Parking Bays",
+          ],
+          neighborhood: [
+            {
+              type: "Highway",
+              name: "Main Boulevard Gulberg",
+              dist: "0.7 km (2 mins)",
+            },
+          ],
+        },
+      ];
+
+      const STORAGE_KEYS = {
+        properties: "aurelia_sameer_properties_v1",
+        inquiries: "aurelia_sameer_inquiries_v1",
+      };
+
+      function loadStoredArray(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback.map((item) => ({ ...item }));
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length
+            ? parsed
+            : fallback.map((item) => ({ ...item }));
+        } catch (_) {
+          return fallback.map((item) => ({ ...item }));
+        }
+      }
+
+      function persistData() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEYS.properties,
+            JSON.stringify(PROPERTIES),
+          );
+          localStorage.setItem(
+            STORAGE_KEYS.inquiries,
+            JSON.stringify(INQUIRIES),
+          );
+        } catch (_) {
+          // Ignore storage quota errors in restricted browsing modes
+        }
+      }
+
+      let PROPERTIES = loadStoredArray(
+        STORAGE_KEYS.properties,
+        DEFAULT_PROPERTIES,
+      );
+
+      const TESTIMONIALS = [
+        {
+          name: "Dr. Kamran Hameed",
+          role: "Acquired 1 Kanal Villa, F-7 Islamabad",
+          quote:
+            "Aurelia Estates handled our entire acquisition with remarkable transparency and smooth CDA transfer.",
+        },
+        {
+          name: "Ayesha & Bilal Malik",
+          role: "Corporate Floor, Blue Area",
+          quote:
+            "Tariq and the commercial desk closed our turnkey lease in under two weeks with zero hassle.",
+        },
+        {
+          name: "Usman Farooq (UK Overseas)",
+          role: "Invested in Jinnahabad, Abbottabad",
+          quote:
+            "Their verified documentation, live map pins, and regular video updates gave me complete peace of mind.",
+        },
+      ];
+
+      const DEFAULT_INQUIRIES = [
+        {
+          id: "INQ-9021",
+          type: "Site Visit Request",
+          name: "Hamza Tariq",
+          phone: "+92 321 5544332",
+          email: "hamza@corp.pk",
+          propertyTitle: "The Aurelia Signature 1 Kanal Villa",
+          visitDate: "2026-12-22",
+          visitTime: "11:00 AM",
+          message: "Looking for a private family walkthrough this weekend.",
+          status: "Scheduled",
+          createdAt: "2 hours ago",
+        },
+        {
+          id: "SELL-4410",
+          type: "Seller Listing Submission",
+          name: "Brig (R) Javed Iqbal",
+          phone: "+92 300 9112233",
+          email: "javed.iqbal@gmail.com",
+          propertyTitle: "1 Kanal House in DHA Phase 2, Islamabad",
+          visitDate: "N/A",
+          visitTime: "N/A",
+          message:
+            "For Sale | Asking PKR 11.50 Cr. Seeking exclusive representation.",
+          status: "New",
+          createdAt: "5 hours ago",
+        },
+      ];
+
+      let INQUIRIES = loadStoredArray(
+        STORAGE_KEYS.inquiries,
+        DEFAULT_INQUIRIES,
+      );
+
+      // =========================================================================
+      // 2. STATE, AUTHENTICATION & NAVIGATION
+      // =========================================================================
+
+      let state = {
+        currentPage: "home",
+        selectedPropertyId: null,
+        contactTab: "general",
+        viewMode: "grid",
+        authRoleTab: "user",
+        currentUser: null, // null | { username: 'user'|'admin', role: 'user'|'admin' }
+        filters: {
+          search: "",
+          purpose: "All",
+          category: "All",
+          city: "All",
+          maxPrice: 250000000,
+          beds: "Any",
+          areaUnit: "SqFt",
+          agentId: "All",
+          sortBy: "featured",
+        },
+        mortgage: {
+          downPaymentPct: 30,
+          tenureYears: 15,
+          interestRate: 14.5,
+        },
+      };
+
+      function showToast(title, message, type = "success") {
+        const container = document.getElementById("toast-container");
+        const id = "toast-" + Date.now();
+        const colors =
+          type === "error"
+            ? "bg-red-900 border-red-400"
+            : "bg-[#0F2942] border-amber-500";
+        const icon = type === "error" ? "alert-circle" : "check-circle-2";
+        const el = document.createElement("div");
+        el.id = id;
+        el.className = `pointer-events-auto ${colors} text-white border-l-4 rounded-xl p-4 shadow-2xl flex items-start gap-3 animate-fade-up`;
+        el.innerHTML = `
+        <i data-lucide="${icon}" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+        <div class="flex-1 text-sm">
+          <p class="font-bold">${title}</p>
+          <p class="text-slate-200 text-xs mt-0.5">${message}</p>
+        </div>
+        <button onclick="document.getElementById('${id}').remove()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      `;
+        container.appendChild(el);
+        lucide.createIcons();
+        setTimeout(() => document.getElementById(id)?.remove(), 4200);
+      }
+
+      function openAuthModal(role = "user") {
+        state.authRoleTab = role;
+        document.getElementById("auth-modal").classList.remove("hidden");
+        switchAuthRole(role);
+        lucide.createIcons();
+      }
+
+      function closeAuthModal() {
+        document.getElementById("auth-modal").classList.add("hidden");
+      }
+
+      function switchAuthRole(role) {
+        state.authRoleTab = role;
+        const userTab = document.getElementById("auth-tab-user");
+        const adminTab = document.getElementById("auth-tab-admin");
+        const hint = document.getElementById("auth-hint");
+        if (role === "admin") {
+          adminTab.className =
+            "py-2 rounded-lg text-xs font-bold transition bg-[#0F2942] text-white shadow-sm";
+          userTab.className =
+            "py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#0F2942]";
+          hint.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo Admin:</strong> username <code>admin</code> / password <code>admin123</code></div>`;
+        } else {
+          userTab.className =
+            "py-2 rounded-lg text-xs font-bold transition bg-white text-[#0F2942] shadow-sm";
+          adminTab.className =
+            "py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#0F2942]";
+          hint.innerHTML = `<i data-lucide="key-round" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i><div><strong>Demo User:</strong> username <code>user</code> / password <code>user123</code></div>`;
+        }
+        lucide.createIcons();
+      }
+
+      function handleLoginSubmit(e) {
+        e.preventDefault();
+        const u = document.getElementById("login-username").value.trim();
+        const p = document.getElementById("login-password").value.trim();
+
+        if (
+          state.authRoleTab === "admin" &&
+          u === "admin" &&
+          p === "admin123"
+        ) {
+          state.currentUser = { username: "admin", role: "admin" };
+          closeAuthModal();
+          updateAuthUI();
+          showToast(
+            "Admin Authenticated",
+            "Welcome back, Sameer! Unlocking Admin CMS Dashboard.",
+          );
+          navigateTo("admin");
+        } else if (
+          state.authRoleTab === "user" &&
+          u === "user" &&
+          p === "user123"
+        ) {
+          state.currentUser = { username: "user", role: "user" };
+          closeAuthModal();
+          updateAuthUI();
+          showToast("Welcome Back", "Signed in as Standard User.");
+          renderApp();
+        } else {
+          showToast(
+            "Invalid Credentials",
+            state.authRoleTab === "admin"
+              ? "Use admin / admin123"
+              : "Use user / user123",
+            "error",
+          );
+        }
+      }
+
+      function logoutUser() {
+        state.currentUser = null;
+        updateAuthUI();
+        showToast("Signed Out", "You have been securely logged out.");
+        if (state.currentPage === "admin") navigateTo("home");
+        else renderApp();
+      }
+
+      function updateAuthUI() {
+        const slot = document.getElementById("auth-nav-slot");
+        const mobileBtn = document.getElementById("mobile-auth-btn");
+        if (state.currentUser) {
+          slot.innerHTML = `
+          <div class="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full bg-slate-100 border border-slate-200">
+            <span class="text-xs font-bold text-[#0F2942] flex items-center gap-1">
+              <i data-lucide="${state.currentUser.role === "admin" ? "shield-check" : "user-check"}" class="w-3.5 h-3.5 text-[#B45309]"></i>
+              ${state.currentUser.username}
+            </span>
+            <button onclick="logoutUser()" class="px-2.5 py-1 rounded-full bg-white hover:bg-red-50 text-red-600 text-[11px] font-bold transition">Logout</button>
+          </div>`;
+          mobileBtn.textContent = "Logout";
+          mobileBtn.onclick = () => {
+            logoutUser();
+            toggleMobileMenu();
+          };
+        } else {
+          slot.innerHTML = `
+          <button onclick="openAuthModal('user')" class="px-4 py-2 rounded-full bg-[#0F2942] hover:bg-[#1A3B5C] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 text-amber-400"></i> Sign In
+          </button>`;
+          mobileBtn.textContent = "Sign In";
+          mobileBtn.onclick = () => {
+            openAuthModal("user");
+            toggleMobileMenu();
+          };
+        }
+        lucide.createIcons();
+      }
+
+      function navigateTo(page, param = null) {
+        if (
+          page === "admin" &&
+          (!state.currentUser || state.currentUser.role !== "admin")
+        ) {
+          showToast(
+            "Admin Access Required",
+            "Please sign in as Admin (admin / admin123) to open the CMS.",
+            "error",
+          );
+          openAuthModal("admin");
+          return;
+        }
+        state.currentPage = page;
+        if (page === "detail" && param) state.selectedPropertyId = param;
+        if (page === "contact" && param) state.contactTab = param;
+        document.querySelectorAll(".nav-link").forEach((btn) => {
+          btn.classList.toggle(
+            "text-[#B45309]",
+            btn.getAttribute("data-nav") === page,
+          );
+        });
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleMobileMenu() {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      }
+
+      function quickCityFilter(city) {
+        state.filters.city = city;
+        navigateTo("properties");
+      }
+
+      function formatPKR(amount) {
+        if (amount >= 10000000)
+          return (
+            "PKR " + (amount / 10000000).toFixed(2).replace(/\.00$/, "") + " Cr"
+          );
+        if (amount >= 100000)
+          return (
+            "PKR " + (amount / 100000).toFixed(2).replace(/\.00$/, "") + " Lac"
+          );
+        return "PKR " + amount.toLocaleString();
+      }
+
+      function formatAreaByUnit(areaSqFt, unit) {
+        if (unit === "Marla")
+          return (areaSqFt / 272.25).toFixed(1).replace(/\.0$/, "") + " Marla";
+        if (unit === "Kanal")
+          return (areaSqFt / 5445).toFixed(2).replace(/\.00$/, "") + " Kanal";
+        return areaSqFt.toLocaleString() + " Sq. Ft.";
+      }
+
+      function getOsmEmbedUrl(lat, lng) {
+        const d = 0.015;
+        return `https://www.openstreetmap.org/export/embed.html?bbox=${lng - d}%2C${lat - d}%2C${lng + d}%2C${lat + d}&layer=mapnik&marker=${lat}%2C${lng}`;
+      }
+
+      function getFilteredProperties() {
+        return PROPERTIES.filter((p) => {
+          if (state.filters.search.trim()) {
+            const q = state.filters.search.toLowerCase();
+            if (
+              !`${p.title} ${p.location} ${p.city} ${p.category}`
+                .toLowerCase()
+                .includes(q)
+            )
+              return false;
+          }
+          if (
+            state.filters.purpose !== "All" &&
+            p.purpose !== state.filters.purpose
+          )
+            return false;
+          if (
+            state.filters.category !== "All" &&
+            p.category !== state.filters.category
+          )
+            return false;
+          if (state.filters.city !== "All" && p.city !== state.filters.city)
+            return false;
+          if (
+            state.filters.agentId !== "All" &&
+            p.agentId !== state.filters.agentId
+          )
+            return false;
+          if (p.price > state.filters.maxPrice) return false;
+          if (
+            state.filters.beds !== "Any" &&
+            p.beds < parseInt(state.filters.beds)
+          )
+            return false;
+          return true;
+        }).sort((a, b) => {
+          if (state.filters.sortBy === "price-asc") return a.price - b.price;
+          if (state.filters.sortBy === "price-desc") return b.price - a.price;
+          return b.featured === a.featured
+            ? b.createdAt - a.createdAt
+            : b.featured
+              ? 1
+              : -1;
+        });
+      }
+
+      // =========================================================================
+      // 3. PROPERTY CARD
+      // =========================================================================
+
+      function renderPropertyCard(prop, layout = "grid") {
+        const agent = AGENTS.find((a) => a.id === prop.agentId) || AGENTS[0];
+        const waLink = `https://wa.me/${agent.whatsapp}?text=${encodeURIComponent(`Hello ${agent.name}, I am interested in "${prop.title}" (${prop.location}) listed at ${prop.priceLabel}.`)}`;
+        const isList = layout === "list";
+
+        return `
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex ${isList ? "flex-col md:flex-row" : "flex-col"}">
+          <div class="relative ${isList ? "md:w-80 shrink-0 h-56 md:h-auto" : "h-56"} overflow-hidden cursor-pointer" onclick="navigateTo('detail', '${prop.id}')">
+            <img src="${prop.images[0]}" alt="${prop.title}" loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/0F2942/FFFFFF?text=Aurelia+Estates'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              ${prop.sold ? `<span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold uppercase">SOLD</span>` : ""}
+              ${prop.featured && !prop.sold ? `<span class="px-2.5 py-1 rounded-lg bg-[#B45309] text-white text-[10px] font-bold uppercase">Featured</span>` : ""}
+              <span class="px-2.5 py-1 rounded-lg bg-[#0F2942]/90 text-white text-[10px] font-semibold">${prop.purpose}</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <p class="font-bold text-xl tracking-tight">${prop.priceLabel}</p>
+              <p class="text-slate-200 text-xs flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i> ${prop.location}</p>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 onclick="navigateTo('detail', '${prop.id}')" class="font-serif text-lg font-bold text-[#0F2942] group-hover:text-[#B45309] transition cursor-pointer mb-2">${prop.title}</h3>
+              <div class="grid grid-cols-3 gap-2 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 my-2">
+                <span><strong>${prop.beds || "-"}</strong> Beds</span>
+                <span><strong>${prop.baths || "-"}</strong> Baths</span>
+                <span class="font-semibold text-[#B45309] truncate">${formatAreaByUnit(prop.areaSqFt, state.filters.areaUnit)}</span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="navigateTo('detail', '${prop.id}')" class="flex-1 py-2.5 rounded-xl bg-[#0F2942] hover:bg-[#1A3B5C] text-white text-xs font-semibold transition">View Details</button>
+              <a href="tel:${agent.phone}" class="p-2.5 rounded-xl border border-slate-200 hover:border-[#0F2942] text-[#0F2942]" title="Call ${agent.name}"><i data-lucide="phone" class="w-4 h-4"></i></a>
+              <a href="${waLink}" target="_blank" class="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+      `;
+      }
+
+      // =========================================================================
+      // 4. PAGE VIEWS
+      // =========================================================================
+
+      function renderHomePage() {
+        const featured = PROPERTIES.filter((p) => p.featured).slice(0, 6);
+        return `
+        <div class="animate-page-slide">
+          <!-- Hero Banner -->
+          <section class="relative min-h-[580px] flex items-center overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85" class="absolute inset-0 w-full h-full object-cover" alt="Luxury Residence" />
+            <div class="absolute inset-0 hero-gradient"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+              <div class="max-w-3xl">
+                <span class="animate-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-4">
+                  <i data-lucide="award" class="w-4 h-4"></i> Aurelia Estates • Sameer Realty Group
+                </span>
+                <h1 class="animate-fade-up-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+                  Curating Pakistan’s Finest <span class="text-amber-400 italic">Addresses.</span>
+                </h1>
+                <p class="animate-fade-up-delay-2 text-slate-200 text-base sm:text-lg max-w-2xl mb-8">
+                  Search verified villas, commercial plots, and executive offices across Islamabad, Lahore, Karachi, and Abbottabad.
+                </p>
+              </div>
+
+              <!-- Quick Search Bar with Place / Keyword Query -->
+              <form onsubmit="handleHeroSearch(event)" class="animate-fade-up-delay-2 bg-white rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="lg:col-span-2">
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search Place / Keyword</label>
+                  <input id="hero-search" type="text" placeholder="e.g. F-7, DHA, Jinnahabad, Villa..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#B45309]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Purpose</label>
+                  <select id="hero-purpose" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-[#0F2942]">
+                    <option value="All">All Purposes</option>
+                    <option value="For Sale">For Sale</option>
+                    <option value="For Rent">For Rent</option>
+                    <option value="Commercial">Commercial</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">City</label>
+                  <select id="hero-city" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-[#0F2942]">
+                    <option value="All">All Cities</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Abbottabad">Abbottabad</option>
+                  </select>
+                </div>
+                <div class="flex items-end">
+                  <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm shadow-lg animate-pulse-glow flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="search" class="w-4 h-4"></i> Search
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Stats Bar -->
+          <section class="bg-[#0F2942] text-white py-9 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+              <div><p class="font-serif text-3xl font-bold text-amber-400">PKR 48B+</p><p class="text-xs text-slate-300 uppercase mt-1">Verified Portfolio Sold</p></div>
+              <div><p class="font-serif text-3xl font-bold text-amber-400">1,250+</p><p class="text-xs text-slate-300 uppercase mt-1">Clients & Families</p></div>
+              <div><p class="font-serif text-3xl font-bold text-amber-400">15+ Yrs</p><p class="text-xs text-slate-300 uppercase mt-1">Market Leadership</p></div>
+              <div><p class="font-serif text-3xl font-bold text-amber-400">100%</p><p class="text-xs text-slate-300 uppercase mt-1">Title & NOC Verified</p></div>
+            </div>
+          </section>
+
+          <!-- Featured Grid -->
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">Handpicked Portfolio</span>
+                <h2 class="font-serif text-3xl font-bold text-[#0F2942] mt-1">Featured Signature Listings</h2>
+              </div>
+              <button onclick="navigateTo('properties')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0F2942] text-[#0F2942] font-semibold text-sm transition">View All Listings →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${featured.map((p) => renderPropertyCard(p)).join("")}
+            </div>
+          </section>
+
+          <!-- Why Choose Us -->
+          <section class="py-14 bg-white border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">The Aurelia Standard</span>
+                <h2 class="font-serif text-3xl font-bold text-[#0F2942] mt-1">Why Discerning Buyers Choose Us</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100"><h3 class="font-serif text-xl font-bold text-[#0F2942] mb-2">100% Legal Verification</h3><p class="text-sm text-slate-600">Every asset undergoes CDA, LDA, DHA, or TMA documentation audits before publication.</p></div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100"><h3 class="font-serif text-xl font-bold text-[#0F2942] mb-2">Live Map Transparency</h3><p class="text-sm text-slate-600">Embedded OpenStreetMap pins with nearby schools, hospitals, parks, and highway distances.</p></div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100"><h3 class="font-serif text-xl font-bold text-[#0F2942] mb-2">Pakistani Advisory Experts</h3><p class="text-sm text-slate-600">Dedicated local consultants providing end-to-end representation for overseas and domestic buyers.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Testimonials -->
+          <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl font-bold text-[#0F2942] text-center mb-10">Client Testimonials</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${TESTIMONIALS.map(
+                (t) => `
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                  <p class="text-sm text-slate-700 italic mb-4">"${t.quote}"</p>
+                  <p class="font-bold text-[#0F2942] text-sm">${t.name}</p>
+                  <p class="text-xs text-[#B45309]">${t.role}</p>
+                </div>
+              `,
+              ).join("")}
+            </div>
+          </section>
+
+          <!-- CTA Banner -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="rounded-3xl bg-[#0F2942] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+              <div>
+                <h2 class="font-serif text-3xl font-bold mb-2">Ready to Sell or Lease Your Property?</h2>
+                <p class="text-slate-300 text-sm">List with Sameer Realty Group to reach thousands of vetted corporate and family buyers.</p>
+              </div>
+              <button onclick="navigateTo('contact', 'sell')" class="px-7 py-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm shrink-0 transition">List Your Property</button>
+            </div>
+          </section>
+        </div>
+      `;
+      }
+
+      function handleHeroSearch(e) {
+        e.preventDefault();
+        state.filters.search = document.getElementById("hero-search").value;
+        state.filters.purpose = document.getElementById("hero-purpose").value;
+        state.filters.city = document.getElementById("hero-city").value;
+        navigateTo("properties");
+      }
+
+      function renderPropertiesPage() {
+        const filtered = getFilteredProperties();
+        return `
+        <section class="animate-page-slide max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="mb-8">
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942]">Properties & Listings</h1>
+            <p class="text-slate-600 text-sm mt-1">Showing <strong>${filtered.length}</strong> verified properties across Pakistan.</p>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-8">
+            <aside class="lg:w-72 shrink-0">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 lg:sticky lg:top-24">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-serif text-lg font-bold text-[#0F2942]">Filter Listings</h3>
+                  <button onclick="resetFilters()" class="text-xs font-bold text-[#B45309] hover:underline">Reset</button>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Search Place / Keyword</label>
+                  <input type="text" value="${state.filters.search}" oninput="updateFilter('search', this.value)" placeholder="Sector, DHA, City..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Purpose</label>
+                  <select onchange="updateFilter('purpose', this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+                    ${["All", "For Sale", "For Rent", "Commercial"].map((p) => `<option value="${p}" ${state.filters.purpose === p ? "selected" : ""}>${p}</option>`).join("")}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Category</label>
+                  <select onchange="updateFilter('category', this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+                    ${["All", "House", "Apartment", "Plot", "Office"].map((c) => `<option value="${c}" ${state.filters.category === c ? "selected" : ""}>${c}</option>`).join("")}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">City</label>
+                  <select onchange="updateFilter('city', this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+                    ${["All", "Islamabad", "Lahore", "Karachi", "Abbottabad"].map((c) => `<option value="${c}" ${state.filters.city === c ? "selected" : ""}>${c}</option>`).join("")}
+                  </select>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="font-bold text-slate-500 uppercase">Max Price</span><span class="font-bold text-[#B45309]">${formatPKR(state.filters.maxPrice)}</span></div>
+                  <input type="range" min="400000" max="250000000" step="500000" value="${state.filters.maxPrice}" oninput="updateFilter('maxPrice', parseInt(this.value))" class="w-full" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Area Display Unit</label>
+                  <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+                    ${["SqFt", "Marla", "Kanal"].map((u) => `<button onclick="updateFilter('areaUnit', '${u}')" class="py-1.5 rounded-lg ${state.filters.areaUnit === u ? "bg-[#0F2942] text-white" : "text-slate-600"}">${u === "SqFt" ? "Sq.Ft" : u}</button>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="flex-1">
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-wrap justify-between items-center gap-3">
+                <span class="text-sm font-semibold text-[#0F2942]">${filtered.length} Results</span>
+                <div class="flex items-center gap-2">
+                  <select onchange="updateFilter('sortBy', this.value)" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                    <option value="featured" ${state.filters.sortBy === "featured" ? "selected" : ""}>Featured First</option>
+                    <option value="price-asc" ${state.filters.sortBy === "price-asc" ? "selected" : ""}>Price: Low to High</option>
+                    <option value="price-desc" ${state.filters.sortBy === "price-desc" ? "selected" : ""}>Price: High to Low</option>
+                  </select>
+                  <button onclick="state.viewMode='grid'; renderApp()" class="p-2 rounded-lg ${state.viewMode === "grid" ? "bg-[#0F2942] text-white" : "bg-slate-100 text-slate-600"}"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+                  <button onclick="state.viewMode='list'; renderApp()" class="p-2 rounded-lg ${state.viewMode === "list" ? "bg-[#0F2942] text-white" : "bg-slate-100 text-slate-600"}"><i data-lucide="list" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+
+              <div class="${state.viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "space-y-5"}">
+                ${filtered.map((p) => renderPropertyCard(p, state.viewMode)).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function updateFilter(key, val) {
+        state.filters[key] = val;
+        renderApp();
+      }
+      function resetFilters() {
+        state.filters = {
+          search: "",
+          purpose: "All",
+          category: "All",
+          city: "All",
+          maxPrice: 250000000,
+          beds: "Any",
+          areaUnit: "SqFt",
+          agentId: "All",
+          sortBy: "featured",
+        };
+        renderApp();
+      }
+
+      function renderPropertyDetailPage() {
+        const prop =
+          PROPERTIES.find((p) => p.id === state.selectedPropertyId) ||
+          PROPERTIES[0];
+        const agent = AGENTS.find((a) => a.id === prop.agentId) || AGENTS[0];
+        const waLink = `https://wa.me/${agent.whatsapp}?text=${encodeURIComponent(`Hello ${agent.name}, I would like to book a site visit for "${prop.title}".`)}`;
+
+        const downAmt = Math.round(
+          prop.price * (state.mortgage.downPaymentPct / 100),
+        );
+        const loanAmt = Math.max(0, prop.price - downAmt);
+        const r = state.mortgage.interestRate / 100 / 12;
+        const n = state.mortgage.tenureYears * 12;
+        const monthly =
+          loanAmt > 0
+            ? r === 0
+              ? loanAmt / n
+              : (loanAmt * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)
+            : 0;
+
+        return `
+        <section class="animate-page-slide max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <button onclick="navigateTo('properties')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#B45309] mb-4">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Properties
+          </button>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6 flex flex-col lg:flex-row justify-between gap-4">
+            <div>
+              <div class="flex gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#0F2942] text-white text-xs font-semibold">${prop.purpose}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#B45309] text-xs font-bold">${prop.category}</span>
+              </div>
+              <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#0F2942]">${prop.title}</h1>
+              <p class="text-slate-600 text-sm mt-1 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-[#B45309]"></i> ${prop.location}</p>
+            </div>
+            <div class="lg:text-right">
+              <p class="text-xs uppercase font-bold text-slate-400">Asking Price</p>
+              <p class="font-serif text-3xl font-bold text-[#B45309]">${prop.priceLabel}</p>
+              <p class="text-xs text-slate-500">${prop.areaDisplay}</p>
+            </div>
+          </div>
+
+          <div class="h-72 sm:h-[440px] rounded-2xl overflow-hidden shadow-lg mb-8">
+            <img src="${prop.images[0]}" class="w-full h-full object-cover" alt="${prop.title}" />
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+              <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <h2 class="font-serif text-2xl font-bold text-[#0F2942] mb-3">Overview & Amenities</h2>
+                <p class="text-sm text-slate-600 mb-5">${prop.description}</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  ${prop.amenities.map((a) => `<div class="p-3 rounded-xl bg-slate-50 text-xs font-semibold text-[#0F2942] flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i> ${a}</div>`).join("")}
+                </div>
+              </div>
+
+              <!-- Interactive OpenStreetMap Pin -->
+              <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <h2 class="font-serif text-2xl font-bold text-[#0F2942] mb-1">Interactive Map Location</h2>
+                <p class="text-xs text-slate-500 mb-4">${prop.location} (${prop.lat}, ${prop.lng})</p>
+                <div class="rounded-2xl overflow-hidden border border-slate-200 h-72 mb-4">
+                  <iframe src="${getOsmEmbedUrl(prop.lat, prop.lng)}" class="w-full h-full border-0" loading="lazy"></iframe>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  ${prop.neighborhood.map((n) => `<div class="p-3 rounded-xl bg-slate-50 text-xs"><strong class="text-[#B45309] block">${n.type}</strong><span class="font-bold text-[#0F2942]">${n.name}</span> <span class="text-slate-500">(${n.dist})</span></div>`).join("")}
+                </div>
+              </div>
+
+              <!-- Mortgage Calculator -->
+              <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <h2 class="font-serif text-2xl font-bold text-[#0F2942] mb-4">Mortgage & Installment Calculator</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                  <div class="space-y-4">
+                    <div>
+                      <div class="flex justify-between text-xs font-bold mb-1"><span>Down Payment (${state.mortgage.downPaymentPct}%)</span><span>${formatPKR(downAmt)}</span></div>
+                      <input type="range" min="10" max="80" step="5" value="${state.mortgage.downPaymentPct}" oninput="state.mortgage.downPaymentPct=parseFloat(this.value); renderApp()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs font-bold mb-1"><span>Tenure</span><span>${state.mortgage.tenureYears} Years</span></div>
+                      <input type="range" min="1" max="25" value="${state.mortgage.tenureYears}" oninput="state.mortgage.tenureYears=parseInt(this.value); renderApp()" class="w-full" />
+                    </div>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-[#0F2942] text-white">
+                    <span class="text-xs uppercase text-amber-400 font-bold">Estimated Monthly</span>
+                    <p class="font-serif text-3xl font-bold mt-1">${formatPKR(Math.round(monthly))}</p>
+                    <p class="text-xs text-slate-300 mt-1">Loan Principal: ${formatPKR(loanAmt)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-lg sticky top-24 space-y-5">
+                <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                  <img src="${agent.photo}" onerror="this.src='https://placehold.co/200x200/0F2942/FFFFFF?text=Advisor'" class="w-14 h-14 rounded-full object-cover object-top border-2 border-[#B45309] shrink-0" alt="${agent.name}" />
+                  <div class="min-w-0">
+                    <p class="font-serif font-bold text-[#0F2942] truncate">${agent.name}</p>
+                    <p class="text-xs text-slate-500 truncate">${agent.role}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="tel:${agent.phone}" class="py-2.5 rounded-xl bg-[#0F2942] text-white text-xs font-bold text-center">Call Now</a>
+                  <a href="${waLink}" target="_blank" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">WhatsApp</a>
+                </div>
+                <form onsubmit="handleBookVisit(event, '${prop.id}')" class="space-y-3">
+                  <h3 class="font-serif text-lg font-bold text-[#0F2942]">Book a Site Visit</h3>
+                  <input id="visit-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                  <input id="visit-phone" required placeholder="Phone / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                  <input id="visit-date" type="date" required value="2026-12-22" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                  <button type="submit" class="w-full py-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm transition">Confirm Appointment</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function handleBookVisit(e, propId) {
+        e.preventDefault();
+        const prop = PROPERTIES.find((p) => p.id === propId);
+        INQUIRIES.unshift({
+          id: "INQ-" + Math.floor(1000 + Math.random() * 9000),
+          type: "Site Visit Request",
+          name: document.getElementById("visit-name").value,
+          phone: document.getElementById("visit-phone").value,
+          email: "Web Booking",
+          propertyTitle: prop ? prop.title : "Property",
+          visitDate: document.getElementById("visit-date").value,
+          visitTime: "11:00 AM",
+          message: "Requested private site visit.",
+          status: "New",
+          createdAt: "Just now",
+        });
+        persistData();
+        e.target.reset();
+        showToast(
+          "Site Visit Booked!",
+          "Your request is saved and visible in the Admin CMS inbox.",
+        );
+      }
+
+      function renderAboutPage() {
+        return `
+        <div class="animate-page-slide">
+          <section class="bg-[#0F2942] text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">About Aurelia Estates</span>
+              <h1 class="font-serif text-4xl font-bold mt-2 mb-4">Building Generational Trust Since 2011</h1>
+              <p class="text-slate-300 max-w-2xl">Sameer Realty Group combines rigorous legal verification with architectural curation to serve families, corporates, and overseas investors across Pakistan.</p>
+            </div>
+          </section>
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-8 rounded-2xl border border-slate-200"><h2 class="font-serif text-2xl font-bold text-[#0F2942] mb-2">Our Mission</h2><p class="text-sm text-slate-600">Deliver transparent, legally audited real estate transactions with zero hidden fees and complete peace of mind.</p></div>
+            <div class="bg-white p-8 rounded-2xl border border-slate-200"><h2 class="font-serif text-2xl font-bold text-[#0F2942] mb-2">Compliance & Licenses</h2><p class="text-sm text-slate-600">SECP Registered • RERA Certified • Authorized DHA / CDA Panel • FBR DNFBP Tier-1 Compliant.</p></div>
+          </section>
+        </div>
+      `;
+      }
+
+      function renderAgentsPage() {
+        return `
+        <section class="animate-page-slide max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            ${AGENTS.map((agent) => {
+              const count = PROPERTIES.filter(
+                (p) => p.agentId === agent.id && !p.sold,
+              ).length;
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 text-center shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+                  <div>
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full p-1 bg-gradient-to-tr from-[#B45309] to-amber-300 mb-4 shadow-md">
+                      <img src="${agent.photo}" onerror="this.src='https://placehold.co/300x300/0F2942/FFFFFF?text=Advisor'" alt="${agent.name}" class="w-full h-full rounded-full object-cover object-top border-2 border-white" />
+                    </div>
+                    <h2 class="font-serif text-xl font-bold text-[#0F2942]">${agent.name}</h2>
+                    <p class="text-xs font-semibold text-[#B45309] mt-0.5 mb-3">${agent.role}</p>
+                    <p class="text-xs text-slate-600 mb-4 leading-relaxed">${agent.bio}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-500 space-y-1 mb-5">
+                      <p><strong class="text-[#0F2942]">Specialty:</strong> ${agent.specialty}</p>
+                      <p><strong class="text-[#0F2942]">Languages:</strong> ${agent.languages.join(", ")}</p>
+                      <button onclick="state.filters.agentId='${agent.id}'; navigateTo('properties')" class="text-[#B45309] font-bold underline mt-1">${count} Active Listings →</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <a href="tel:${agent.phone}" class="py-2.5 rounded-xl bg-[#0F2942] hover:bg-[#1A3B5C] text-white text-xs font-bold transition">Call</a>
+                      <a href="https://wa.me/${agent.whatsapp}" target="_blank" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">WhatsApp</a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+      }
+
+      function renderContactPage() {
+        return `
+        <section class="animate-page-slide max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942] mb-8">Contact & Sell With Us</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="space-y-5">
+              <div class="bg-[#0F2942] text-white p-6 rounded-2xl">
+                <h2 class="font-serif text-xl font-bold mb-2">Blue Area Head Office</h2>
+                <p class="text-xs text-slate-300 mb-3">Suite 402, Aurelia Corporate Tower, Jinnah Avenue, Blue Area, Islamabad.</p>
+                <p class="text-sm font-bold text-amber-400">+92 (300) 850-4200</p>
+              </div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 h-64 bg-white">
+                <iframe src="${getOsmEmbedUrl(33.7077, 73.0498)}" class="w-full h-full border-0" loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex gap-2 p-1 rounded-xl bg-slate-100 mb-6">
+                <button onclick="state.contactTab='general'; renderApp()" class="flex-1 py-2.5 rounded-lg text-xs font-bold ${state.contactTab === "general" ? "bg-[#0F2942] text-white" : "text-slate-600"}">General Inquiry</button>
+                <button onclick="state.contactTab='sell'; renderApp()" class="flex-1 py-2.5 rounded-lg text-xs font-bold ${state.contactTab === "sell" ? "bg-[#B45309] text-white" : "text-slate-600"}">List Your Property</button>
+              </div>
+              <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input id="cnt-name" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                  <input id="cnt-phone" required placeholder="Phone / WhatsApp" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                </div>
+                <input id="cnt-title" required placeholder="${state.contactTab === "sell" ? "Property Title & Location (e.g. 1 Kanal Villa, DHA)" : "Subject / Area of Interest"}" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+                <textarea id="cnt-msg" rows="4" required placeholder="Enter details..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm"></textarea>
+                <button type="submit" class="px-8 py-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm transition">${state.contactTab === "sell" ? "Submit Property Listing" : "Send Inquiry"}</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        INQUIRIES.unshift({
+          id:
+            (state.contactTab === "sell" ? "SELL-" : "INQ-") +
+            Math.floor(1000 + Math.random() * 9000),
+          type:
+            state.contactTab === "sell"
+              ? "Seller Listing Submission"
+              : "General Inquiry",
+          name: document.getElementById("cnt-name").value,
+          phone: document.getElementById("cnt-phone").value,
+          email: "Web Form",
+          propertyTitle: document.getElementById("cnt-title").value,
+          visitDate: "N/A",
+          visitTime: "N/A",
+          message: document.getElementById("cnt-msg").value,
+          status: "New",
+          createdAt: "Just now",
+        });
+        persistData();
+        e.target.reset();
+        showToast(
+          "Submitted Successfully",
+          "Your submission is saved in the Admin CMS inbox.",
+        );
+      }
+
+      function renderAdminPage() {
+        return `
+        <section class="animate-page-slide max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-[#0F2942] text-white rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+            <div>
+              <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Authenticated Admin CMS</span>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Portfolio & Lead Management</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="resetDemoStorage()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition">Reset Demo Data</button>
+              <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-bold transition">Sign Out Admin</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8">
+            <h2 class="font-serif text-xl font-bold text-[#0F2942] mb-4">+ Publish New Live Listing</h2>
+            <form onsubmit="handleAdminAddProperty(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="cms-title" required placeholder="Property Title" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+              <select id="cms-city" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+                <option value="Islamabad">Islamabad</option><option value="Lahore">Lahore</option><option value="Karachi">Karachi</option><option value="Abbottabad">Abbottabad</option>
+              </select>
+              <input id="cms-price" type="number" required placeholder="Price (PKR)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+              <button type="submit" class="sm:col-span-4 py-3 rounded-xl bg-[#B45309] text-white font-bold text-sm">Publish to Live Website</button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 overflow-x-auto">
+            <h2 class="font-serif text-xl font-bold text-[#0F2942] mb-4">Manage Inventory (${PROPERTIES.length})</h2>
+            <table class="w-full text-left text-sm">
+              <thead><tr class="border-b text-xs uppercase text-slate-500"><th class="py-2">Property</th><th class="py-2">City</th><th class="py-2">Price</th><th class="py-2 text-center">Featured</th><th class="py-2 text-center">Sold</th></tr></thead>
+              <tbody class="divide-y">
+                ${PROPERTIES.map(
+                  (p) => `
+                  <tr>
+                    <td class="py-3 font-bold text-[#0F2942]">${p.title}</td>
+                    <td class="py-3">${p.city}</td>
+                    <td class="py-3">${p.priceLabel}</td>
+                    <td class="py-3 text-center"><button onclick="pToggle('${p.id}','featured')" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.featured ? "bg-amber-100 text-[#B45309]" : "bg-slate-100 text-slate-400"}">${p.featured ? "★ Featured" : "Standard"}</button></td>
+                    <td class="py-3 text-center"><button onclick="pToggle('${p.id}','sold')" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.sold ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}">${p.sold ? "SOLD" : "Available"}</button></td>
+                  </tr>
+                `,
+                ).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="font-serif text-xl font-bold text-[#0F2942] mb-4">Incoming Leads & Inquiries (${INQUIRIES.length})</h2>
+            <div class="space-y-3">
+              ${INQUIRIES.map(
+                (i) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#0F2942] text-white">${i.type}</span>
+                    <p class="font-bold text-[#0F2942] mt-1">${i.propertyTitle}</p>
+                    <p class="text-xs text-slate-600">${i.name} • ${i.phone} — ${i.message}</p>
+                  </div>
+                  <span class="text-xs text-slate-400 font-semibold">${i.createdAt}</span>
+                </div>
+              `,
+              ).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function handleAdminAddProperty(e) {
+        e.preventDefault();
+        const city = document.getElementById("cms-city").value;
+        const price = parseInt(document.getElementById("cms-price").value);
+        PROPERTIES.unshift({
+          id: "prop-" + Math.floor(200 + Math.random() * 800),
+          title: document.getElementById("cms-title").value,
+          location: `Prime Sector, ${city}`,
+          city: city,
+          purpose: "For Sale",
+          category: "House",
+          price: price,
+          priceLabel: formatPKR(price),
+          areaSqFt: 5445,
+          areaDisplay: "1 Kanal (5,445 Sq. Ft.)",
+          beds: 5,
+          baths: 6,
+          featured: true,
+          sold: false,
+          createdAt: Date.now(),
+          agentId: "ag-1",
+          lat:
+            city === "Lahore"
+              ? 31.4697
+              : city === "Karachi"
+                ? 24.8138
+                : city === "Abbottabad"
+                  ? 34.1688
+                  : 33.7215,
+          lng:
+            city === "Lahore"
+              ? 74.4426
+              : city === "Karachi"
+                ? 67.03
+                : city === "Abbottabad"
+                  ? 73.2215
+                  : 73.0572,
+          images: [
+            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          ],
+          description:
+            "Newly published premium property managed by Sameer Realty Group.",
+          amenities: ["Verified Title & NOC", "Solar Ready", "24/7 Security"],
+          neighborhood: [
+            { type: "Highway", name: "Main Boulevard Access", dist: "1.0 km" },
+          ],
+        });
+        e.target.reset();
+        persistData();
+        showToast(
+          "Listing Published!",
+          "Property is now live and saved across refreshes.",
+        );
+        renderApp();
+      }
+
+      function pToggle(id, flag) {
+        const p = PROPERTIES.find((x) => x.id === id);
+        if (p) {
+          p[flag] = !p[flag];
+          persistData();
+          renderApp();
+        }
+      }
+
+      function resetDemoStorage() {
+        localStorage.removeItem(STORAGE_KEYS.properties);
+        localStorage.removeItem(STORAGE_KEYS.inquiries);
+        PROPERTIES = DEFAULT_PROPERTIES.map((item) => ({ ...item }));
+        INQUIRIES = DEFAULT_INQUIRIES.map((item) => ({ ...item }));
+        showToast(
+          "Demo Data Restored",
+          "Default listings and inquiries have been reloaded.",
+        );
+        renderApp();
+      }
+
+      // =========================================================================
+      // 5. MASTER RENDER
+      // =========================================================================
+
+      function renderApp() {
+        const root = document.getElementById("app-root");
+        if (state.currentPage === "home") root.innerHTML = renderHomePage();
+        else if (state.currentPage === "properties")
+          root.innerHTML = renderPropertiesPage();
+        else if (state.currentPage === "detail")
+          root.innerHTML = renderPropertyDetailPage();
+        else if (state.currentPage === "about")
+          root.innerHTML = renderAboutPage();
+        else if (state.currentPage === "agents")
+          root.innerHTML = renderAgentsPage();
+        else if (state.currentPage === "contact")
+          root.innerHTML = renderContactPage();
+        else if (state.currentPage === "admin")
+          root.innerHTML = renderAdminPage();
+        lucide.createIcons();
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        updateAuthUI();
+        renderApp();
+      });
+    </script>
+  </body>
+</html>
